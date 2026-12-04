@@ -1,8 +1,10 @@
 using HttpServer.Models;
-namespace HttpServer.Contollers;
+using HttpServer.Repositories;
+namespace HttpServer.Controllers;
 
 public class HomeController
 {
+    private readonly ICardRepository _cardRepository = InMemoryCardRepository.Instance;
     public string Index()
     {
         string filePath = Path.Combine("Views", "index.html");
@@ -11,51 +13,21 @@ public class HomeController
     
     public string Card()
     {
-        // Симуляция работы бд
-        var testCard = new Card
-        {
-            Id = 1,
-            Name = "Дарт Вейдер",
-            Rarity = "Легендарная",
-            Description = "Люк, он твой отец",
-            ImageUrl = "/images/google.png" // заглушка
-        };
-        
-        string html = File.ReadAllText(Path.Combine("Views", "cardTest.html"));
+        var card = _cardRepository.GetById(1) ?? new Card { Name = "Карта не найдена" };
+
+        string html = File.ReadAllText(Path.Combine("Views", "card.html"));
         var templateEngine = new TemplateEngine();
-        return templateEngine.Render(html, testCard);
+
+        return templateEngine.Render(html, card);
     }
 
     public string Catalog()
     {
-        var testCard = new Card
-        {
-            Id = 1,
-            Name = "Дарт Вейдер",
-            Rarity = "Легендарная",
-            Description = "Люк, он твой отец",
-            ImageUrl = "/images/google.png" // заглушка
-        };
-        var testCard1 = new Card
-                {
-                    Id = 2,
-                    Name = "Дарт Мол",
-                    Rarity = "Мифическа",
-                    Description = "Лысик",
-                    ImageUrl = "/images/reddit.png" // заглушка
-                };
-        var testCard2 = new Card
-        {
-            Id = 3,
-            Name = "Штурмовик",
-            Rarity = "Обычная",
-            Description = "My lord!",
-            ImageUrl = "/images/google.png" // заглушка
-        };
+        var cards = _cardRepository.GetAll();
 
-        List<Card> cards = new List<Card>() { testCard, testCard1, testCard2 };
         string html = File.ReadAllText(Path.Combine("Views", "catalog.html"));
         var templateEngine = new TemplateEngine();
+
         return templateEngine.RenderList(html, "Cards", cards);
     }
 }

@@ -1,11 +1,7 @@
 ﻿using System.Text.Json;
 using HttpServer;
 
-string jsonText = File.ReadAllText("settings.json");
+var config = AppConfig.Instance;
 
-var config = JsonSerializer.Deserialize<Dictionary<string, string>>(jsonText);
-string url = config!["Address"];
-string staticDir = config["StaticDirectory"]; 
-
-var server = new HttpServer.HttpServer(url, staticDir);
+var server = new HttpServer.HttpServer(config.Address, config.StaticDirectory);
 await server.StartAsync();

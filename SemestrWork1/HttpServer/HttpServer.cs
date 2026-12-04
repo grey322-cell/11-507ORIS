@@ -27,59 +27,77 @@ public class HttpServer
         {
             
             var context = await _listener.GetContextAsync();
-            var request = context.Request;
-            string rawPath = request.Url?.AbsolutePath ?? "/";
             var response = context.Response;
-            
-            if (!Path.HasExtension(rawPath))
+            try
             {
-                string? html = _router.Route(rawPath);
+                var request = context.Request;
+                string rawPath = request.Url?.AbsolutePath ?? "/";
 
-                if (html != null)
+                if (!Path.HasExtension(rawPath))
                 {
-                    byte[] buffer1 = Encoding.UTF8.GetBytes(html);
-                    response.StatusCode = 200;
-                    response.ContentType = "text/html; charset=utf-8";
-                    response.ContentLength64 = buffer1.Length;
-                    await response.OutputStream.WriteAsync(buffer1);
+                    string? html = _router.Route(rawPath);
+
+                    if (html != null)
+                    {
+                        byte[] buffer1 = Encoding.UTF8.GetBytes(html);
+                        response.StatusCode = 200;
+                        response.ContentType = "text/html; charset=utf-8";
+                        response.ContentLength64 = buffer1.Length;
+                        await response.OutputStream.WriteAsync(buffer1);
+                    }
+                    else
+                    {
+                        string notFound = "<h1>404 - Страница не найдена</h1>";
+                        byte[] buffer1 = Encoding.UTF8.GetBytes(notFound);
+                        response.StatusCode = 404;
+                        response.ContentType = "text/html; charset=utf-8";
+                        response.ContentLength64 = buffer1.Length;
+                        await response.OutputStream.WriteAsync(buffer1);
+                    }
+
+                    response.Close();
+                    continue;
                 }
-                else
+
+                string relativePath = rawPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+                string filePath = Path.Combine(_staticDirectory, relativePath);
+
+                if (!File.Exists(filePath))
                 {
-                    string notFound = "<h1>404 - Страница не найдена</h1>";
-                    byte[] buffer1 = Encoding.UTF8.GetBytes(notFound);
+                    string notFound = "<h1>404 - Файл не найден</h1>";
+                    byte[] bufferq = Encoding.UTF8.GetBytes(notFound);
                     response.StatusCode = 404;
                     response.ContentType = "text/html; charset=utf-8";
-                    response.ContentLength64 = buffer1.Length;
-                    await response.OutputStream.WriteAsync(buffer1);
+                    response.ContentLength64 = bufferq.Length;
+                    await response.OutputStream.WriteAsync(bufferq);
+                    response.Close();
+                    continue;
                 }
 
+                byte[] buffer = await File.ReadAllBytesAsync(filePath);
+                response.StatusCode = 200;
+                response.ContentType = GetContentType(filePath);
+                response.ContentLength64 = buffer.Length;
+
+                await response.OutputStream.WriteAsync(buffer);
                 response.Close();
-                continue;
+
+                Console.WriteLine($"Обработан запрос: {context.Request.Url}");
             }
-            
-            string relativePath = rawPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
-            string filePath = Path.Combine(_staticDirectory, relativePath);
-            
-            if (!File.Exists(filePath))
+            catch (Exception ex)
             {
-                string notFound = "<h1>404 - Файл не найден</h1>";
-                byte[] bufferq = Encoding.UTF8.GetBytes(notFound);
-                response.StatusCode = 404;
-                response.ContentType = "text/html; charset=utf-8";
-                response.ContentLength64 = bufferq.Length;
-                await response.OutputStream.WriteAsync(bufferq);
-                response.Close();
-                continue;
+                Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine($"[500 Ошибка сервера]: {ex.InnerException?.Message ?? ex.Message}");
+                        Console.ResetColor();
+                
+                        string errorHtml = "<h1>500 - Внутренняя ошибка сервера</h1>";
+                        byte[] buffer = Encoding.UTF8.GetBytes(errorHtml);
+                        response.StatusCode = 500;
+                        response.ContentType = "text/html; charset=utf-8";
+                        response.ContentLength64 = buffer.Length;
+                        await response.OutputStream.WriteAsync(buffer);
+                        response.Close();
             }
-            byte[] buffer = await File.ReadAllBytesAsync(filePath);
-            response.StatusCode = 200;
-            response.ContentType = GetContentType(filePath);
-            response.ContentLength64 = buffer.Length;
-            
-            await response.OutputStream.WriteAsync(buffer);
-            response.Close();
-            
-            Console.WriteLine($"Обработан запрос: {context.Request.Url}");
         }
     }
     
