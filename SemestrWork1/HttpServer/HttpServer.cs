@@ -35,7 +35,16 @@ public class HttpServer
 
                 if (!Path.HasExtension(rawPath))
                 {
-                    string? html = _router.Route(rawPath);
+                    string query = request.Url?.Query ?? string.Empty;
+                    string body = string.Empty;
+                    
+                    if (request.HttpMethod == "POST" && request.HasEntityBody)
+                    {
+                        using var reader = new StreamReader(request.InputStream, request.ContentEncoding);
+                        body = await reader.ReadToEndAsync();
+                    }
+                    
+                    string? html = _router.Route(rawPath, query, body);
 
                     if (html != null)
                     {

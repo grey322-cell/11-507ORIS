@@ -11,9 +11,9 @@ public class HomeController
         return File.ReadAllText(filePath);
     }
     
-    public string Card()
+    public string Card(int id = 1)
     {
-        var card = _cardRepository.GetById(1) ?? new Card { Name = "Карта не найдена" };
+        var card = _cardRepository.GetById(id) ?? new Card { Name = "Карта не найдена" };
 
         string html = File.ReadAllText(Path.Combine("Views", "card.html"));
         var templateEngine = new TemplateEngine();

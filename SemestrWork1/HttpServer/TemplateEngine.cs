@@ -1,3 +1,4 @@
+using System.Net;
 using System.Reflection;
 
 namespace HttpServer;
@@ -14,12 +15,39 @@ public class TemplateEngine
         foreach (PropertyInfo prop in properties)
         {
             string placeholder = $"{{{{{prop.Name}}}}}"; // Формирует строку вида "{{Name}}"
-            string value = prop.GetValue(model)?.ToString() ?? string.Empty;
+            string rawValue = prop.GetValue(model)?.ToString() ?? string.Empty;
+            string safeValue = WebUtility.HtmlEncode(rawValue);
 
-            html = html.Replace(placeholder, value);
+            html = html.Replace(placeholder, safeValue);
         }
 
         return html;
+    }
+    
+    public string RenderCondition(string html, string flagName, bool condition)
+    {
+        string startTag = $"{{{{#if {flagName}}}}}";
+        string endTag = "{{/if}}";
+
+        int startIndex = html.IndexOf(startTag);
+        int endIndex = html.IndexOf(endTag);
+
+        if (startIndex == -1 || endIndex == -1) return html;
+
+        string fullBlock = html.Substring(startIndex, (endIndex + endTag.Length) - startIndex);
+
+        if (condition)
+        {
+            // Условие истинно: оставляем внутренний HTML, удаляя только сами теги {{#if ...}} и {{/if}}
+            int innerStart = startIndex + startTag.Length;
+            string innerContent = html.Substring(innerStart, endIndex - innerStart);
+            return html.Replace(fullBlock, innerContent);
+        }
+        else
+        {
+            // Условие ложно: удаляем весь блок целиком
+            return html.Replace(fullBlock, string.Empty);
+        }
     }
     
     public string RenderList<T>(string html, string listName, List<T> items)
