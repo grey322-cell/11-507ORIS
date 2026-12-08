@@ -28,10 +28,30 @@ public class HttpServer
             
             var context = await _listener.GetContextAsync();
             var response = context.Response;
+            
+            AuthContext.CurrentUser = null;
+            AuthContext.NewSessionToken = null;
+            AuthContext.ClearSession = false;
+
+            string? sessionToken = context.Request.Cookies["session_id"]?.Value;
+            AuthContext.CurrentUser = SessionManager.Instance.GetSession(sessionToken);
+            
             try
             {
                 var request = context.Request;
                 string rawPath = request.Url?.AbsolutePath ?? "/";
+
+                if (rawPath.StartsWith("/admin", StringComparison.OrdinalIgnoreCase))
+                {
+                    var user = AuthContext.CurrentUser;
+                    if (user == null || !string.Equals(user.Role, "Admin", StringComparison.OrdinalIgnoreCase))
+                    {
+                        response.StatusCode = 302;
+                        response.RedirectLocation = "/auth/login";
+                        response.Close();
+                        continue;
+                    }
+                }
 
                 if (!Path.HasExtension(rawPath))
                 {
@@ -45,7 +65,22 @@ public class HttpServer
                     }
                     
                     string? html = _router.Route(rawPath, query, body);
-
+                    
+                    if (!string.IsNullOrEmpty(AuthContext.NewSessionToken))
+                    {
+                        response.Cookies.Add(new Cookie("session_id", AuthContext.NewSessionToken, "/")
+                        {
+                            HttpOnly = true
+                        });
+                    }
+                    else if (AuthContext.ClearSession)
+                    {
+                        response.Cookies.Add(new Cookie("session_id", "", "/")
+                        {
+                            Expires = DateTime.Now.AddDays(-1)
+                        });
+                    }
+                    
                     if (html != null)
                     {
                         byte[] buffer1 = Encoding.UTF8.GetBytes(html);
