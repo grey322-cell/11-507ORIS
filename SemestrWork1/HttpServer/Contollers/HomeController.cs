@@ -4,7 +4,7 @@ namespace HttpServer.Controllers;
 
 public class HomeController
 {
-    private readonly ICardRepository _cardRepository = InMemoryCardRepository.Instance;
+    private readonly ICardRepository _cardRepository = new PostgresCardRepository(AppConfig.Instance.ConnectionString);
     public string Index()
     {
         string filePath = Path.Combine("Views", "index.html");

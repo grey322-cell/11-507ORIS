@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в админку</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body class="login-page">
+    <main class="login-stage">
+        <section class="login-hint-zone" aria-label="Вводная информация">
+            <p class="login-lead">ДОСТУП К ПАНЕЛИ АДМИНИСТРАТОРА</p>
+        </section>
+
+        <form class="login-form" method="POST" action="/auth/login" novalidate>
+            <div class="login-field-wrap">
+                <label class="sr-only" for="auth-input" id="auth-label">Логин</label>
+                <input
+                    id="auth-input"
+                    name="login"
+                    type="text"
+                    class="login-input"
+                    placeholder="Введите логин"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="login-controls">
+                <button type="button" class="login-btn login-btn-back" id="back-btn">
+                    Назад
+                </button>
+                <p class="login-helper" id="helper-text">
+                    Шаг 1 из 2: укажите логин администратора
+                </p>
+                <button type="submit" class="login-btn login-btn-next" id="next-btn">
+                    Далее
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

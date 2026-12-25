@@ -1,55 +1,93 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>SuperSearch</title>
-        <link rel="stylesheet" href="/style.css">
-    </head>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коллекция</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
 
-    <body>
-        <div class="main">
-            <!-- <h1>Добро пожаловать!</h1> -->
-            <div class="clock">09:11:01</div>
-            <p>Это моя первая веб-страница.</p>
-            <input placeholder="Уничтожь эту строку!">
-            <div class="links">
+    <!-- Верхняя неподвижная панель -->
+    <header class="top-bar">
+        <div class="top-bar-content">ВЕРХНЯЯ ПАНЕЛЬ</div>
+    </header>
 
-                <a href="https://google.com">
-                    <img src="/images/google.png" alt="Google">
-                </a>
-            
-                <a href="https://youtube.com">
-                    <img src="/images/youtube.png" alt="YouTube">
-                </a>
-            
-                <a href="https://github.com">
-                    <img src="/images/github.png" alt="GitHub">
-                </a>
-            
-                <a href="https://reddit.com">
-                    <img src="/images/reddit.png" alt="Reddit">
-                </a>
-            
-                <a href="https://wikipedia.org">
-                    <img src="/images/wikipedia.png" alt="Wikipedia">
-                </a>
-            
-                <a href="https://openai.com">
-                    <img src="/images/openai.png" alt="OpenAI">
-                </a>
-            
-            </div>
+    <!-- Левая неподвижная панель (откидывается вправо при наведении) -->
+    <aside class="left-panel">
+        <div class="left-panel-grid">
+            <button type="button" class="icon-slot row-filters" data-action="filters" title="Фильтры">Ф</button>
+            <button type="button" class="drawer-item row-filters" data-action="filters">Фильтры</button>
+
+            <button type="button" class="icon-slot row-settings" data-action="settings" title="Настройки">Н</button>
+            <button type="button" class="drawer-item row-settings" data-action="settings">Настройки</button>
+
+            <a
+                class="drawer-item drawer-secret row-secret"
+                href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Секретная карта
+            </a>
         </div>
-        
-        <script>
-            function updateClock() {
-                const now = new Date();
+    </aside>
 
-                document.querySelector(".clock").textContent =
-                now.toLocaleTimeString();
-            }
+    <!-- Центральная прокручиваемая область с 36 рамками -->
+    <main class="center-area">
+        <div class="cards-grid">
+            <div class="card-frame" data-id="1"><div class="token-slot">01</div></div>
+            <div class="card-frame" data-id="2"><div class="token-slot">02</div></div>
+            <div class="card-frame" data-id="3"><div class="token-slot">03</div></div>
+            <div class="card-frame" data-id="4"><div class="token-slot">04</div></div>
+            <div class="card-frame" data-id="5"><div class="token-slot">05</div></div>
+            <div class="card-frame" data-id="6"><div class="token-slot">06</div></div>
 
-            updateClock();
-            setInterval(updateClock, 1000);
-        </script>
-    </body>
+            <div class="card-frame" data-id="7"><div class="token-slot">07</div></div>
+            <div class="card-frame" data-id="8"><div class="token-slot">08</div></div>
+            <div class="card-frame" data-id="9"><div class="token-slot">09</div></div>
+            <div class="card-frame" data-id="10"><div class="token-slot">10</div></div>
+            <div class="card-frame" data-id="11"><div class="token-slot">11</div></div>
+            <div class="card-frame" data-id="12"><div class="token-slot">12</div></div>
+
+            <div class="card-frame" data-id="13"><div class="token-slot">13</div></div>
+            <div class="card-frame" data-id="14"><div class="token-slot">14</div></div>
+            <div class="card-frame" data-id="15"><div class="token-slot">15</div></div>
+            <div class="card-frame" data-id="16"><div class="token-slot">16</div></div>
+            <div class="card-frame" data-id="17"><div class="token-slot">17</div></div>
+            <div class="card-frame" data-id="18"><div class="token-slot">18</div></div>
+
+            <div class="card-frame" data-id="19"><div class="token-slot">19</div></div>
+            <div class="card-frame" data-id="20"><div class="token-slot">20</div></div>
+            <div class="card-frame" data-id="21"><div class="token-slot">21</div></div>
+            <div class="card-frame" data-id="22"><div class="token-slot">22</div></div>
+            <div class="card-frame" data-id="23"><div class="token-slot">23</div></div>
+            <div class="card-frame" data-id="24"><div class="token-slot">24</div></div>
+
+            <div class="card-frame" data-id="25"><div class="token-slot">25</div></div>
+            <div class="card-frame" data-id="26"><div class="token-slot">26</div></div>
+            <div class="card-frame" data-id="27"><div class="token-slot">27</div></div>
+            <div class="card-frame" data-id="28"><div class="token-slot">28</div></div>
+            <div class="card-frame" data-id="29"><div class="token-slot">29</div></div>
+            <div class="card-frame" data-id="30"><div class="token-slot">30</div></div>
+
+            <div class="card-frame" data-id="31"><div class="token-slot">31</div></div>
+            <div class="card-frame" data-id="32"><div class="token-slot">32</div></div>
+            <div class="card-frame" data-id="33"><div class="token-slot">33</div></div>
+            <div class="card-frame" data-id="34"><div class="token-slot">34</div></div>
+            <div class="card-frame" data-id="35"><div class="token-slot">35</div></div>
+            <div class="card-frame" data-id="36"><div class="token-slot">36</div></div>
+        </div>
+    </main>
+
+    <!-- Правая фиксированная панель -->
+    <aside class="right-panel">
+        <div class="right-panel-content">
+            <p>ПРИКОЛЬНЫЙ ТЕКСТ,</p>
+            <p>КОТОРЫЙ ЕЩЁ НЕ ПОЯВИЛСЯ</p>
+        </div>
+    </aside>
+
+    <script src="/js/script.js"></script>
+</body>
 </html>

@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketToRideShared", "TicketToRideShared\TicketToRideShared.csproj", "{D34B7185-A6BF-437D-8F98-20A0612A6639}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketToRideServer", "TicketToRideServer\TicketToRideServer.csproj", "{7EBE4600-D20B-4C4B-B5BB-2CD3577D0E40}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TicketToRideClient", "TicketToRideClient\TicketToRideClient.csproj", "{950090CF-BD04-4481-B0F2-02C11F099EAD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D34B7185-A6BF-437D-8F98-20A0612A6639}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D34B7185-A6BF-437D-8F98-20A0612A6639}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D34B7185-A6BF-437D-8F98-20A0612A6639}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D34B7185-A6BF-437D-8F98-20A0612A6639}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7EBE4600-D20B-4C4B-B5BB-2CD3577D0E40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7EBE4600-D20B-4C4B-B5BB-2CD3577D0E40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7EBE4600-D20B-4C4B-B5BB-2CD3577D0E40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7EBE4600-D20B-4C4B-B5BB-2CD3577D0E40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{950090CF-BD04-4481-B0F2-02C11F099EAD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{950090CF-BD04-4481-B0F2-02C11F099EAD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{950090CF-BD04-4481-B0F2-02C11F099EAD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{950090CF-BD04-4481-B0F2-02C11F099EAD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
