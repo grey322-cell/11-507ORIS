@@ -1,5 +1,5 @@
 {
-  "Address": "http://localhost:5000/",
+  "Address": "http://+:5000/",
   "StaticDirectory": "static",
-  "ConnectionString": "Host=localhost;Port=5432;Database=starwars_cards;Username=postgres;Password=12365432"
+  "ConnectionString": "Host=db;Port=5432;Database=starwars_cards;Username=postgres;Password=postgres_password"
 }

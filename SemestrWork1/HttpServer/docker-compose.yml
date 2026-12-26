@@ -7,8 +7,8 @@ services:
       POSTGRES_PASSWORD: postgres_password
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - ./HttpServer/Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
-      - ./HttpServer/Database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./Database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./Database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d starwars_cards"]
       interval: 5s
@@ -18,7 +18,7 @@ services:
 
   web:
     build:
-      context: ./HttpServer
+      context: .
       dockerfile: Dockerfile
     ports:
       - "5000:5000"
