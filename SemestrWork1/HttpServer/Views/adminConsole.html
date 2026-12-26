@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Командная строка — Admin</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            color: #cccccc;
+            font-family: Consolas, "Lucida Console", "Courier New", monospace;
+            font-size: 15px;
+            line-height: 1.35;
+            overflow: hidden;
+        }
+
+        .cmd-window {
+            width: 100%;
+            height: 100%;
+            padding: 8px 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            cursor: text;
+        }
+
+        .cmd-output {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .cmd-input-line {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .cmd-prompt {
+            white-space: pre;
+            color: #cccccc;
+            flex-shrink: 0;
+        }
+
+        .cmd-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #cccccc;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            caret-color: #cccccc;
+        }
+    </style>
+</head>
+<body>
+    <div class="cmd-window" id="cmd-window">
+        <div class="cmd-output" id="cmd-output">Star Wars Catalog [Version 1.0.0]
+(c) Admin Console. Все права защищены.
+
+</div>
+        <div class="cmd-input-line">
+            <span class="cmd-prompt" id="cmd-prompt">C:\Admin&gt;</span>
+            <input
+                type="text"
+                class="cmd-input"
+                id="cmd-input"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                autofocus
+            >
+        </div>
+    </div>
+
+    <script>
+        const cmdWindow = document.getElementById("cmd-window");
+        const cmdOutput = document.getElementById("cmd-output");
+        const cmdInput = document.getElementById("cmd-input");
+        const promptText = "C:\\Admin>";
+
+        const history = [];
+        let historyIndex = -1;
+
+        function print(text = "") {
+            cmdOutput.textContent += text + "\n";
+            cmdWindow.scrollTop = cmdWindow.scrollHeight;
+        }
+
+        function handleCommand(raw) {
+            const input = raw.trim();
+            print(promptText + raw);
+
+            if (!input) {
+                return;
+            }
+
+            history.push(input);
+            historyIndex = history.length;
+
+            const cmd = input.split(" ")[0].toLowerCase();
+
+            switch (cmd) {
+                case "home":
+                    window.location.href = "/";
+                    break;
+
+                case "logout":
+                    window.location.href = "/auth/logout";
+                    break;
+            }
+        }
+
+        cmdWindow.addEventListener("click", () => {
+            cmdInput.focus();
+        });
+
+        cmdInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                handleCommand(cmdInput.value);
+                cmdInput.value = "";
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                if (historyIndex > 0) {
+                    historyIndex--;
+                    cmdInput.value = history[historyIndex];
+                }
+            } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                if (historyIndex < history.length - 1) {
+                    historyIndex++;
+                    cmdInput.value = history[historyIndex];
+                } else {
+                    historyIndex = history.length;
+                    cmdInput.value = "";
+                }
+            }
+        });
+    </script>
+</body>
+</html>

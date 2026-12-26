@@ -1,26 +1,19 @@
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+    color-scheme: dark;
     --bg-black: #000000;
     --bg-panel: #030303;
     --fg-white: #ffffff;
     --accent-red: #ff2a2a;
     --accent-red-dim: #5e0e0e;
-
     --top-height: 76px;
     --left-width: 64px;
     --drawer-width: 220px;
     --right-width: 260px;
 }
 
-html,
-body {
+html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -29,7 +22,9 @@ body {
     font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* Верхняя неподвижная панель с единой ломаной границей */
+[hidden] { display: none !important; }
+
+/* Верхняя панель */
 .top-bar {
     position: fixed;
     top: 0;
@@ -37,7 +32,6 @@ body {
     right: 0;
     height: 92px;
     z-index: 35;
-    background-color: transparent;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -51,19 +45,14 @@ body {
     position: absolute;
     inset: 0;
     z-index: -1;
-    pointer-events: none;
     background-repeat: no-repeat;
     background-size: 100% 100%;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 1000,0 1000,44 515,72 510,88 0,62' fill='%23030303'/%3E%3Cpolyline points='0,62 510,88 515,72 1000,44' fill='none' stroke='%23ff2a2a' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
-.top-bar-content {
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    color: var(--fg-white);
-}
+.top-bar-content { font-size: 13px; letter-spacing: 0.14em; }
 
-/* Левая неподвижная панель (откидывается вправо при наведении) */
+/* Левая панель */
 .left-panel {
     position: fixed;
     top: 0;
@@ -83,76 +72,86 @@ body {
     box-shadow: 14px 0 36px var(--bg-black);
 }
 
-/* Единая сетка строк: Ф напротив «Фильтры», Н напротив «Настройки» */
 .left-panel-grid {
     width: calc(var(--left-width) + var(--drawer-width));
     height: 100%;
+    overflow-y: auto;
     padding: calc(var(--top-height) + 24px) 16px 18px 0;
     display: grid;
     grid-template-columns: var(--left-width) 1fr;
-    grid-template-rows: 40px 40px 1fr 40px;
+    grid-template-rows: auto auto auto auto auto 1fr auto;
     column-gap: 16px;
-    row-gap: 10px;
-    align-items: center;
+    align-items: start;
 }
 
-.row-filters {
-    grid-row: 1;
-}
+.row-search      { grid-row: 1; }
+.row-search-box  { grid-row: 2; }
+.row-filters     { grid-row: 3; }
+.row-filters-box { grid-row: 4; }
+.row-settings    { grid-row: 5; }
+.row-secret      { grid-row: 7; }
 
-.row-settings {
-    grid-row: 2;
-}
-
-.row-secret {
-    grid-row: 4;
-    grid-column: 2;
+.icon-slot,
+.drawer-item {
+    height: 40px;
+    margin-bottom: 10px;
+    border: 1px solid var(--accent-red);
+    background-color: var(--bg-black);
+    color: var(--fg-white);
+    cursor: pointer;
 }
 
 .icon-slot {
     grid-column: 1;
     width: 40px;
-    height: 40px;
     justify-self: center;
-    border: 1px solid var(--accent-red);
-    background-color: var(--bg-black);
-    color: var(--fg-white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-size: 13px;
-    cursor: pointer;
-}
-
-.icon-slot:hover {
-    border-color: var(--fg-white);
 }
 
 .drawer-item {
     grid-column: 2;
     width: 100%;
-    height: 40px;
     padding: 0 12px;
-    border: 1px solid var(--accent-red-dim);
-    background-color: var(--bg-black);
-    color: var(--fg-white);
+    border-color: var(--accent-red-dim);
     font-size: 14px;
     text-align: left;
-    cursor: pointer;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.18s ease, border-color 0.15s ease;
 }
 
-.left-panel:hover .drawer-item,
-.left-panel.is-pinned .drawer-item {
+.drawer-box {
+    grid-column: 2;
+    min-width: 0;
+    margin-bottom: 10px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.left-panel:hover :is(.drawer-item, .drawer-box),
+.left-panel.is-pinned :is(.drawer-item, .drawer-box) {
     opacity: 1;
     pointer-events: auto;
 }
 
-.drawer-item:hover {
-    border-color: var(--accent-red);
+.drawer-box label { display: block; margin-bottom: 8px; }
+
+.drawer-box :is(input, select, button) {
+    width: 100%;
+    height: 36px;
+    margin-top: 4px;
+    padding: 0 8px;
+    background-color: var(--bg-black);
+    color: var(--fg-white);
+    border: 1px solid var(--accent-red-dim);
+    font: inherit;
 }
+
+.drawer-box button { cursor: pointer; border-color: var(--accent-red); }
+
+.icon-slot:hover { border-color: var(--fg-white); }
+.drawer-item:hover { border-color: var(--accent-red); }
 
 .drawer-secret {
     display: flex;
@@ -162,11 +161,9 @@ body {
     border-color: var(--accent-red);
 }
 
-.drawer-secret:hover {
-    border-color: var(--fg-white);
-}
+.drawer-secret:hover { border-color: var(--fg-white); }
 
-/* Правая неподвижная панель */
+/* Правая панель */
 .right-panel {
     position: fixed;
     top: 0;
@@ -187,7 +184,7 @@ body {
     font-size: 13px;
 }
 
-/* Центральная прокручиваемая область */
+/* Центральная область */
 .center-area {
     position: fixed;
     top: var(--top-height);
@@ -197,49 +194,60 @@ body {
     overflow-y: auto;
     overflow-x: hidden;
     padding: 44px 52px;
-    background-color: var(--bg-black);
+    transition: left 0.22s ease;
 }
 
-/* Сетка из 36 рамок */
+/* Пока панель закреплена, карты сдвигаются и не прячутся под ней */
+.left-panel.is-pinned ~ .center-area { left: calc(var(--left-width) + var(--drawer-width)); }
+
 .cards-grid {
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 44px 48px;
+    align-items: start;
 }
 
 .card-frame {
+    position: relative;
     aspect-ratio: 1 / 1.05;
-    background-color: var(--bg-black);
+    min-height: 0;
+    overflow: hidden;
     border: 1.5px solid var(--accent-red);
-    padding: 12px;
     transform: scale(0.84);
-    transform-origin: center center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     cursor: pointer;
     transition: border-color 0.15s ease;
 }
 
-.card-frame:hover {
-    border-color: var(--fg-white);
+.card-frame:hover { border-color: var(--fg-white); }
+.card-frame.is-selected { outline: 2px solid var(--accent-red); outline-offset: 2px; }
+
+/* Содержимое не влияет на размер рамки */
+.card-frame .card-surface { position: absolute; inset: 12px; width: auto; height: auto; }
+
+.card-frame :is(.card-face, .token-outer, .token-gold-frame, .token-art) {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
 }
 
-.card-frame.is-selected {
-    outline: 2px solid var(--accent-red);
-    outline-offset: 2px;
-}
-
-.token-slot {
+.card-frame .token-img {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
-    border: 1px dashed var(--accent-red-dim);
-    background-color: var(--bg-black);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--fg-white);
-    font-size: 13px;
+    height: calc(100% - 34px);
+    object-fit: contain;
 }
+
+.card-frame .token-name-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-align: center;
+}
+
+.card-frame .token-name-band h2 { font-size: 18px; line-height: 28px; }

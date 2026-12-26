@@ -25,15 +25,16 @@ public class HttpServer
         
         while (_listener.IsListening)
         {
-            
             var context = await _listener.GetContextAsync();
             var response = context.Response;
             
             AuthContext.CurrentUser = null;
+            AuthContext.CurrentSessionToken = null;
             AuthContext.NewSessionToken = null;
             AuthContext.ClearSession = false;
 
             string? sessionToken = context.Request.Cookies["session_id"]?.Value;
+            AuthContext.CurrentSessionToken = sessionToken;
             AuthContext.CurrentUser = SessionManager.Instance.GetSession(sessionToken);
             
             try
@@ -52,7 +53,17 @@ public class HttpServer
                         continue;
                     }
                 }
+                
+                string normalizedPath = rawPath.TrimEnd('/').ToLowerInvariant();
 
+                if (normalizedPath == "/auth")
+                {
+                    response.StatusCode = 302;
+                    response.RedirectLocation = "/auth/login";
+                    response.Close();
+                    continue;
+                }
+                
                 if (!Path.HasExtension(rawPath))
                 {
                     string query = request.Url?.Query ?? string.Empty;
@@ -75,6 +86,7 @@ public class HttpServer
                     }
                     else if (AuthContext.ClearSession)
                     {
+                        SessionManager.Instance.RemoveSession(AuthContext.CurrentSessionToken);
                         response.Cookies.Add(new Cookie("session_id", "", "/")
                         {
                             Expires = DateTime.Now.AddDays(-1)
@@ -131,16 +143,16 @@ public class HttpServer
             catch (Exception ex)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine($"[500 Ошибка сервера]: {ex.InnerException?.Message ?? ex.Message}");
-                        Console.ResetColor();
+                Console.WriteLine($"[500 Ошибка сервера]: {ex.InnerException?.Message ?? ex.Message}");
+                Console.ResetColor();
                 
-                        string errorHtml = "<h1>500 - Внутренняя ошибка сервера</h1>";
-                        byte[] buffer = Encoding.UTF8.GetBytes(errorHtml);
-                        response.StatusCode = 500;
-                        response.ContentType = "text/html; charset=utf-8";
-                        response.ContentLength64 = buffer.Length;
-                        await response.OutputStream.WriteAsync(buffer);
-                        response.Close();
+                string errorHtml = "<h1>500 - Внутренняя ошибка сервера</h1>";
+                byte[] buffer = Encoding.UTF8.GetBytes(errorHtml);
+                response.StatusCode = 500;
+                response.ContentType = "text/html; charset=utf-8";
+                response.ContentLength64 = buffer.Length;
+                await response.OutputStream.WriteAsync(buffer);
+                response.Close();
             }
         }
     }

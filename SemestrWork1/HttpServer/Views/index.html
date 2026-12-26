@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Коллекция</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/cardEffect.css">
 </head>
 <body>
 
@@ -16,8 +17,27 @@
     <!-- Левая неподвижная панель (откидывается вправо при наведении) -->
     <aside class="left-panel">
         <div class="left-panel-grid">
-            <button type="button" class="icon-slot row-filters" data-action="filters" title="Фильтры">Ф</button>
-            <button type="button" class="drawer-item row-filters" data-action="filters">Фильтры</button>
+            <button type="button" class="icon-slot row-search" data-toggle="search-box" title="Поиск">П</button>
+            <button type="button" class="drawer-item row-search" data-toggle="search-box" aria-expanded="false">Поиск</button>
+            <div class="drawer-box row-search-box" id="search-box" hidden>
+                <input type="search" id="card-search" placeholder="Название карты" aria-label="Название карты" autocomplete="off">
+            </div>
+
+            <button type="button" class="icon-slot row-filters" data-toggle="filters-box" title="Фильтры">Ф</button>
+            <button type="button" class="drawer-item row-filters" data-toggle="filters-box" aria-expanded="false">Фильтры</button>
+            <div class="drawer-box row-filters-box" id="filters-box" hidden>
+                <label>Тип
+                    <select data-filter="category"><option value="">Все</option></select>
+                </label>
+                <label>Атака
+                    <select data-filter="attack"><option value="">Любая</option></select>
+                </label>
+                <label>Движение
+                    <select data-filter="move"><option value="">Любое</option></select>
+                </label>
+                <button type="button" id="filters-reset">Сбросить фильтры</button>
+                <p id="filters-empty" role="status" hidden>Ничего не найдено</p>
+            </div>
 
             <button type="button" class="icon-slot row-settings" data-action="settings" title="Настройки">Н</button>
             <button type="button" class="drawer-item row-settings" data-action="settings">Настройки</button>
@@ -33,50 +53,43 @@
         </div>
     </aside>
 
-    <!-- Центральная прокручиваемая область с 36 рамками -->
+    <!-- Центральная прокручиваемая область: сетка карточек из БД -->
     <main class="center-area">
-        <div class="cards-grid">
-            <div class="card-frame" data-id="1"><div class="token-slot">01</div></div>
-            <div class="card-frame" data-id="2"><div class="token-slot">02</div></div>
-            <div class="card-frame" data-id="3"><div class="token-slot">03</div></div>
-            <div class="card-frame" data-id="4"><div class="token-slot">04</div></div>
-            <div class="card-frame" data-id="5"><div class="token-slot">05</div></div>
-            <div class="card-frame" data-id="6"><div class="token-slot">06</div></div>
-
-            <div class="card-frame" data-id="7"><div class="token-slot">07</div></div>
-            <div class="card-frame" data-id="8"><div class="token-slot">08</div></div>
-            <div class="card-frame" data-id="9"><div class="token-slot">09</div></div>
-            <div class="card-frame" data-id="10"><div class="token-slot">10</div></div>
-            <div class="card-frame" data-id="11"><div class="token-slot">11</div></div>
-            <div class="card-frame" data-id="12"><div class="token-slot">12</div></div>
-
-            <div class="card-frame" data-id="13"><div class="token-slot">13</div></div>
-            <div class="card-frame" data-id="14"><div class="token-slot">14</div></div>
-            <div class="card-frame" data-id="15"><div class="token-slot">15</div></div>
-            <div class="card-frame" data-id="16"><div class="token-slot">16</div></div>
-            <div class="card-frame" data-id="17"><div class="token-slot">17</div></div>
-            <div class="card-frame" data-id="18"><div class="token-slot">18</div></div>
-
-            <div class="card-frame" data-id="19"><div class="token-slot">19</div></div>
-            <div class="card-frame" data-id="20"><div class="token-slot">20</div></div>
-            <div class="card-frame" data-id="21"><div class="token-slot">21</div></div>
-            <div class="card-frame" data-id="22"><div class="token-slot">22</div></div>
-            <div class="card-frame" data-id="23"><div class="token-slot">23</div></div>
-            <div class="card-frame" data-id="24"><div class="token-slot">24</div></div>
-
-            <div class="card-frame" data-id="25"><div class="token-slot">25</div></div>
-            <div class="card-frame" data-id="26"><div class="token-slot">26</div></div>
-            <div class="card-frame" data-id="27"><div class="token-slot">27</div></div>
-            <div class="card-frame" data-id="28"><div class="token-slot">28</div></div>
-            <div class="card-frame" data-id="29"><div class="token-slot">29</div></div>
-            <div class="card-frame" data-id="30"><div class="token-slot">30</div></div>
-
-            <div class="card-frame" data-id="31"><div class="token-slot">31</div></div>
-            <div class="card-frame" data-id="32"><div class="token-slot">32</div></div>
-            <div class="card-frame" data-id="33"><div class="token-slot">33</div></div>
-            <div class="card-frame" data-id="34"><div class="token-slot">34</div></div>
-            <div class="card-frame" data-id="35"><div class="token-slot">35</div></div>
-            <div class="card-frame" data-id="36"><div class="token-slot">36</div></div>
+        <div class="cards-grid" id="cards-grid">
+            {{#each Cards}}
+            <div
+                class="card-frame"
+                data-id="{{Id}}"
+                data-name="{{Name}}"
+                data-category="{{CategoryName}}"
+                data-unit-type="{{UnitType}}"
+                data-attack="{{AttackRating}}"
+                data-move="{{MoveRating}}"
+                data-holo="{{IsHolo}}"
+            >
+                <div class="card-surface">
+                    <div class="card-face card-face--front">
+                        <div class="token-outer">
+                            <div class="token-gold-frame">
+                                <div class="token-art">
+                                    <img
+                                        src="{{ImageUrl}}"
+                                        alt=""
+                                        class="token-img"
+                                        draggable="false"
+                                        loading="lazy"
+                                        onerror="this.style.visibility='hidden';"
+                                    >
+                                    <div class="token-name-band">
+                                        <h2>{{Name}}</h2>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
         </div>
     </main>
 
@@ -88,6 +101,6 @@
         </div>
     </aside>
 
-    <script src="/js/script.js"></script>
+    <script src="/js/script.js" defer></script>
 </body>
 </html>

@@ -13,25 +13,41 @@
         </section>
 
         <form class="login-form" method="POST" action="/auth/login" novalidate>
+            <p class="login-error" id="auth-message" role="alert" aria-live="polite" data-has-error="{{HasError}}">{{Error}}</p>
+
             <div class="login-field-wrap">
-                <label class="sr-only" for="auth-input" id="auth-label">Логин</label>
+                <label class="sr-only" for="login-input">Логин</label>
                 <input
-                    id="auth-input"
+                    id="login-input"
                     name="login"
                     type="text"
                     class="login-input"
                     placeholder="Введите логин"
+                    value="{{Login}}"
                     autocomplete="username"
                     required
                 >
             </div>
 
+            <div class="login-field-wrap">
+                <label class="sr-only" for="password-input">Пароль</label>
+                <input
+                    id="password-input"
+                    name="password"
+                    type="password"
+                    class="login-input"
+                    placeholder="Введите пароль"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
             <div class="login-controls">
-                <button type="button" class="login-btn login-btn-back" id="back-btn">
+                <a href="/" class="login-btn login-btn-back" id="back-btn">
                     Назад
-                </button>
+                </a>
                 <p class="login-helper" id="helper-text">
-                    Шаг 1 из 2: укажите логин администратора
+                    Enter или «Далее» для входа
                 </p>
                 <button type="submit" class="login-btn login-btn-next" id="next-btn">
                     Далее
@@ -40,6 +56,17 @@
         </form>
     </main>
 
+    <script>
+        (() => {
+            const msg = document.getElementById("auth-message");
+            if (!msg) return;
+            const text = msg.textContent.trim();
+            const hasError = msg.dataset.hasError === "true";
+            if (!hasError && (!text || text === "{{Error}}")) {
+                msg.style.display = "none";
+            }
+        })();
+    </script>
     <script src="/js/login.js"></script>
 </body>
 </html>
